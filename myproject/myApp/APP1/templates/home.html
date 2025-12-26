@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-3">
+    <div class="row">
+
+        {%for herroes in best%}
+        <div class="col-md-4">
+           <div class="card mb-3">
+            <img src="{{ herroes.image.url }}" class="img-thumbnail" alt="Fissure in Sandstone"/>
+            <div class="card-header bg-primary text-white">{{ herroes.title }}</div>
+            <div class="card-body">
+                <h5 class="card-title">{{ herroes.full_name }}</h5><hr class="hr">
+                <p class="card-text">{{ herroes.heading }}</p><hr class="hr">
+                <a href="{% url 'herroes'%}" class="btn btn-light" data-mdb-ripple-init>View All</a>
+            </div>
+            </div>
+        </div>
+        {%endfor%}
+
+        <div class="col-md-4">
+        {%for programs in programs%}
+            <div class="accordion accordion-flush" id="accordionFlushExample">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="flush-headingOne">
+                    <button
+                        data-mdb-collapse-init
+                        class="accordion-button collapsed text-white bg-primary mt-2"
+                        type="button"   
+                        data-mdb-target="#flush-collapseOne{{forloop.counter}}"
+                        aria-expanded="false"
+                        aria-controls="flush-collapseOne"
+                    >
+                        {{programs.program_name}}
+                    </button>
+                    </h2>
+                    <div
+                    id="flush-collapseOne{{forloop.counter}}"
+                    class="accordion-collapse collapse"
+                    aria-labelledby="flush-headingOne"
+                    data-mdb-parent="#accordionFlushExample"
+                    >
+                    <div class="accordion-body">
+                       <p class="card-text text-info">{{ programs.department }}</p><hr class="hr">
+                       <p class="card-text text-info">{{ programs.program_duration  }} Years</p><hr class="hr">
+                       <p class="card-text text-info">{{ programs.program_fee }}</p><hr class="hr">
+                       <p class="card-text text-info">{{ programs.date_registed }}</p><hr class="hr">
+                    </div>
+                    </div>
+                </div>
+            </div>
+            {%endfor%}
+            <a href="{% url 'courses'%}" class="btn btn-light" data-mdb-ripple-init>View All</a>
+        </div>
+
+        <div class="col-md-4">
+            <div class="row">
+                {% for announcements in announcements %}
+                <div class="col-12 mb-3">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                            <span>{{ announcements.title }}</span>
+                            <span class="badge badge-light rounded-pill">{{ announcements.date_registed }}</span>
+                        </div>
+                        <div class="card-body">
+                            <h6 class="card-subtitle mb-2 text-muted">{{ announcements.heading }}</h6>
+                            {% if announcements.file %}
+                            <div class="mt-2">
+                                <a href="{{ announcements.file.url }}" class="btn btn-outline-primary btn-sm" download>
+                                    <i class="fas fa-download me-1"></i>Pakua Faili
+                                </a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="text-center mt-2">
+                <a href="{% url 'announcement'%}" class="btn btn-light" data-mdb-ripple-init>View All</a>
+            </div>
+        </div>
+    </div>
+</div>
+    
+{% endblock content %}

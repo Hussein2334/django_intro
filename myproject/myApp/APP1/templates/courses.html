@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<h1 class="text-primary mt-3 text-center">Offered Courses</h1>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            {% for program in programs %}
+            <div class="accordion accordion-flush" id="accordionFlushExample">
+                <div class="accordion-item mb-3 shadow-sm rounded">
+                    <h2 class="accordion-header" id="flush-heading{{forloop.counter}}">
+                        <button
+                            data-mdb-collapse-init
+                            class="accordion-button collapsed text-white bg-primary"
+                            type="button"   
+                            data-mdb-target="#flush-collapse{{forloop.counter}}"
+                            aria-expanded="false"
+                            aria-controls="flush-collapse{{forloop.counter}}"
+                            style="border-radius: 0.375rem 0.375rem 0 0;"
+                        >
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                <span class="fw-bold">{{program.program_name}}</span>
+                                <span class="badge bg-light text-primary ms-2">{{program.program_duration}} Years</span>
+                            </div>
+                        </button>
+                    </h2>
+                    <div
+                        id="flush-collapse{{forloop.counter}}"
+                        class="accordion-collapse collapse"
+                        aria-labelledby="flush-heading{{forloop.counter}}"
+                        data-mdb-parent="#accordionFlushExample"
+                    >
+                        <div class="accordion-body bg-light">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-university text-primary me-2"></i>
+                                            <div>
+                                                <small class="text-muted">Department</small>
+                                                <p class="mb-0 text-dark fw-medium">{{ program.department }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-clock text-primary me-2"></i>
+                                            <div>
+                                                <small class="text-muted">Duration</small>
+                                                <p class="mb-0 text-dark fw-medium">{{ program.program_duration }} Years</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-money-bill-wave text-primary me-2"></i>
+                                            <div>
+                                                <small class="text-muted">Program Fee</small>
+                                                <p class="mb-0 text-dark fw-medium">{{ program.program_fee }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <div class="d-flex align-items-center">
+                                            <i class="fas fa-calendar-alt text-primary me-2"></i>
+                                            <div>
+                                                <small class="text-muted">Registration Date</small>
+                                                <p class="mb-0 text-dark fw-medium">{{ program.date_registed }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <hr class="my-3">
+                            
+                            <div class="text-center">
+                                <button type="button" class="btn btn-outline-primary btn-sm me-2" data-bs-toggle="modal" data-bs-target="#programModal{{ forloop.counter }}">
+                                    <i class="fas fa-info-circle me-1"></i> More Details
+                                </button>
+                                <a href="#" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-edit me-1"></i> Apply Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Modal for More Details -->
+            <div class="modal fade" id="programModal{{ forloop.counter }}" tabindex="-1" aria-labelledby="programModalLabel{{ forloop.counter }}" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header bg-primary text-white">
+                            <h5 class="modal-title" id="programModalLabel{{ forloop.counter }}">{{ program.program_name }} Details</h5>
+                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <h6 class="text-primary mb-2">Program Information</h6>
+                                <table class="table table-sm">
+                                    <tbody>
+                                        <tr>
+                                            <th width="40%">Department:</th>
+                                            <td>{{ program.department }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Duration:</th>
+                                            <td>{{ program.program_duration }} Years</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Program Fee:</th>
+                                            <td>{{ program.program_fee }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th>Registration Date:</th>
+                                            <td>{{ program.date_registed }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                            <a href="#" class="btn btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="text-center py-5">
+                <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
+                <h4 class="text-muted">No Courses Available</h4>
+                <p class="text-muted">There are currently no programs being offered.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

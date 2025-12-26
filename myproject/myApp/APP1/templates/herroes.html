@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+<h1 class="text-primary mt-3" style="text-align:center;">Our Herroes</h1>
+
+<div class="container">
+    <div class="row">
+
+{% for Herroes in best%}
+<div class="card mb-3 me-2" style="max-width: 640px;">
+  <div class="row g-0">
+    <div class="col-md-5">
+      <img
+        src="{{Herroes.image.url}}"
+        alt="Trendy Pants and Shoes"
+        class="img-thumbnail mt-3"
+      />
+    </div>
+    <div class="col-md-7">
+        <div class="card-header bg-primary text-white">{{Herroes.full_name}}</div>
+      <div class="card-body">
+        <h5 class="card-title">{{Herroes.title}}</h5>
+        <p class="card-text">
+          
+        </p>
+        <p class="card-text">
+          <small class="text-muted">{{Herroes.heading}}</small><hr class="hr">
+          <small class="text-muted">{{Herroes.date_registed}}</small></small><hr class="hr">
+          <small class="text-muted">{{Herroes.program}}</small></small><hr class="hr">
+          <small class="text-muted">{{Herroes.department}}</small></small><hr class="hr">
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{%endfor%}
+    </div>
+</div>
+    
+{% endblock content %}
+    

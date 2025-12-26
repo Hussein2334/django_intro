@@ -1,0 +1,279 @@
+{% extends "base_2.html" %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<!-- SweetAlert 2 CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+
+<!-- Add form media in the head section for date picker -->
+{{ form.media }}
+
+<div class="container-fluid" style="max-width: 1500px;">
+    <div class="row">
+        <div class="col-xl mt-2">
+            <div class="alert alert-danger" role="alert">
+                {%for message in ujumbe %}
+                   <strong> {{message.message}}</strong> will end on: {{message.closed_date}}
+                {%endfor%}
+                </div>
+
+            <form action="" method="POST" enctype="multipart/form-data" autocomplete="off" novalidate id="applicationForm">
+                {% csrf_token %}
+
+                           <!-- Personal Information -->
+                <ul class="list-group mb-4">
+                    <li class="list-group-item">
+                        <h4 class="text-secondary">Personal Information</h4><hr>
+                        <div class="row">
+                            <div class="col-md-6">{{ form.firstname | as_crispy_field }}</div>
+                            <div class="col-md-6">{{ form.lastname | as_crispy_field }}</div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-md-6">{{ form.marital | as_crispy_field }}</div>
+                            <div class="col-md-6">{{ form.date_of_birth | as_crispy_field }}</div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-md-4">{{ form.resident | as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.phone | as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.email | as_crispy_field }}</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Academic Information -->
+                <ul class="list-group mb-4">
+                    <li class="list-group-item">
+                        <h4 class="text-secondary">Academic Information</h4><hr>
+                        <div class="row">
+                            <div class="col-md-2">{{ form.tutorial_session | as_crispy_field }}</div>
+                            <div class="col-md-2">{{ form.accomodation | as_crispy_field }}</div>
+                            <div class="col-md-2">{{ form.disability | as_crispy_field }}</div>
+                            <div class="col-md-2">{{ form.certificate | as_crispy_field }}</div>
+                            <div class="col-md-4">{{ form.proram | as_crispy_field }}</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- Attachments & Buttons -->
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <h4 class="text-secondary">Attachments & Message</h4><hr>
+                        <div class="row align-items-center">
+                            <!-- PDF Certificate -->
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-start mb-3">
+                                    <div class="flex-shrink-0 me-3">
+                                        <img src="{% static 'img/pdf.png' %}" alt="PDF" style="width: 50px; height: 50px; margin-top: 8px;">
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        {{ form.certificates | as_crispy_field }}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Passport Photo -->
+                            <div class="col-md-4">
+                                <div class="d-flex align-items-start mb-3">
+                                    <div class="flex-shrink-0 me-3">
+                                        <img src="{% static 'img/avatar.png' %}" alt="Avatar" style="width: 50px; height: 50px; margin-top: 8px;">
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        {{ form.passport_size | as_crispy_field }}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Message Field -->
+                            <div class="col-md-4">
+                                {{ form.message | as_crispy_field }}
+                            </div>
+                        </div>
+
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 shadow-sm fw-semibold" id="submitBtn">
+                                    <i class="fas fa-paper-plane me-2"></i> Send Application
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button type="button" class="btn btn-outline-danger btn-lg w-100 shadow-sm fw-semibold" id="resetBtn">
+                                    <i class="fas fa-undo me-2"></i> Reset Form
+                                </button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- SweetAlert 2 JS -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Custom CSS & JS -->
+<style>
+    /* Style for file upload fields to match other fields */
+    .form-control[type="file"] {
+        padding: 8px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        background-color: white;
+    }
+    
+    /* Make file inputs look consistent */
+    .clearable-file-input {
+        width: 100%;
+    }
+    
+    /* Ensure all fields have consistent spacing */
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    /* Align checkboxes and radio buttons properly */
+    .form-check {
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Make sure images align properly with form fields */
+    .d-flex.align-items-start .flex-shrink-0 {
+        padding-top: 8px;
+    }
+    
+    /* Style for the message textarea */
+    textarea.form-control {
+        min-height: 120px;
+    }
+    
+    /* Custom button hover effects */
+    #submitBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+    
+    #resetBtn:hover {
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+    }
+</style>
+
+<script>
+    $(document).ready(function() {
+        // 1. Show file name when file is selected
+        $('input[type="file"]').on('change', function() {
+            var fileName = $(this).val().split('\\').pop();
+            if (fileName) {
+                $(this).next('.form-text').remove();
+                $(this).after('<small class="form-text text-muted">Selected: ' + fileName + '</small>');
+            }
+        });
+        
+        // 2. Reset form with SweetAlert confirmation
+        $('#resetBtn').click(function() {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This will clear all form data!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, reset it!',
+                cancelButtonText: 'Cancel',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    document.getElementById('applicationForm').reset();
+                    Swal.fire(
+                        'Reset!',
+                        'Your form has been cleared.',
+                        'success'
+                    );
+                }
+            });
+        });
+        
+        // 3. Form submission with SweetAlert confirmation
+        $('#applicationForm').submit(function(e) {
+            // Prevent immediate submission
+            e.preventDefault();
+            
+            // Check if form is valid
+            if (!this.checkValidity()) {
+                // If HTML5 validation fails, show error
+                Swal.fire({
+                    title: 'Form Incomplete',
+                    text: 'Please fill in all required fields correctly.',
+                    icon: 'error',
+                    confirmButtonColor: '#3085d6',
+                });
+                return;
+            }
+            
+            // Show confirmation dialog
+            Swal.fire({
+                title: 'Submit Application?',
+                text: "Please review your information before submitting.",
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#28a745',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, submit it!',
+                cancelButtonText: 'Review again',
+                reverseButtons: true,
+                showLoaderOnConfirm: true,
+                preConfirm: () => {
+                    // Submit the form after confirmation
+                    return new Promise((resolve) => {
+                        setTimeout(() => {
+                            // Actually submit the form
+                            e.target.submit();
+                            resolve();
+                        }, 1500);
+                    });
+                },
+                allowOutsideClick: () => !Swal.isLoading()
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Success message will be shown by Django view
+                }
+            });
+        });
+        
+        // 4. Success message from Django (if exists)
+        {% if messages %}
+            {% for message in messages %}
+                Swal.fire({
+                    title: '{{ message.tags|title }}',
+                    text: '{{ message }}',
+                    icon: '{{ message.tags }}',
+                    confirmButtonText: 'OK'
+                });
+            {% endfor %}
+        {% endif %}
+        
+        // 5. Auto-capitalize first and last names as user types
+        $('#id_firstname, #id_lastname').on('input', function() {
+            var cursorPos = this.selectionStart;
+            var value = $(this).val();
+            $(this).val(value.replace(/\b\w/g, function(l) { return l.toUpperCase(); }));
+            this.setSelectionRange(cursorPos, cursorPos);
+        });
+        
+        // 6. Auto-lowercase email as user types
+        $('#id_email').on('input', function() {
+            $(this).val($(this).val().toLowerCase());
+        });
+    });
+</script>
+
+{% endblock %}

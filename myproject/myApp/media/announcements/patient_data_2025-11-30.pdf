@@ -1,0 +1,56 @@
+
+    <html>
+    <head>
+        <style>
+            body { font-family: Arial, sans-serif; margin: 20px; }
+            .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #000; padding-bottom: 10px; }
+            .header h1 { margin: 0; font-size: 24px; }
+            .header .info { font-size: 12px; margin: 5px 0; }
+            table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+            th { background-color: #f0f0f0; padding: 8px; border: 1px solid #000; text-align: left; font-size: 10px; }
+            td { padding: 6px; border: 1px solid #000; font-size: 9px; }
+            .footer { margin-top: 20px; text-align: center; font-size: 10px; color: #666; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>ALMAJYD DISPENSARY</h1>
+            <div class="info">TOMONDO - ZANZIBAR</div>
+            <div class="info">TEL: +255 777 567 478 / +255 719 053 764</div>
+            <div class="info">PATIENT DATA EXPORT - Generated on: November 30, 2025 12:14 AM</div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Card No</th>
+                    <th>Full Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Weight</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Registered By</th>
+                    <th>Registration Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>EXT-20251130000450</td>
+                    <td>mudathir</td>
+                    <td>23</td>
+                    <td>Male</td>
+                    <td>N/A</td>
+                    <td>0777418200</td>
+                    <td>N/A</td>
+                    <td>PHAMARCY </td>
+                    <td>Nov 30, 2025</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="footer">
+            Total Patients: 1 | ALMAJYD DISPENSARY - Patient Data Export
+        </div>
+    </body>
+    </html>
